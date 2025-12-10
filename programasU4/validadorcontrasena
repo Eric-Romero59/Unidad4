@@ -1,0 +1,37 @@
+import java.util.Scanner;
+
+public class ValidadorContrasena {
+    public static void main(String[] args) {
+        // Contraseña predefinida
+        String contrasenaCorrecta = "sistemas2025";
+        
+        // Número máximo de intentos
+        int intentosMaximos = 3;
+        int intentos = 0;
+        
+        // Objeto Scanner para leer entrada del usuario
+        Scanner sc = new Scanner(System.in);
+        
+        // Ciclo while para controlar los intentos
+        while (intentos < intentosMaximos) {
+            System.out.print("Introduce la contraseña: ");
+            String contrasenaIngresada = sc.nextLine();
+            
+            if (contrasenaIngresada.equals(contrasenaCorrecta)) {
+                System.out.println("Acceso concedido");
+                break;
+            } else {
+                intentos++;
+                System.out.println("Contraseña incorrecta.");
+                
+                if (intentos < intentosMaximos) {
+                    System.out.println("Te quedan " + (intentosMaximos - intentos) + " intento(s).");
+                } else {
+                    System.out.println("Acceso denegado. Contacte a soporte.");
+                }
+            }
+        }
+        
+        sc.close();
+    }
+}
